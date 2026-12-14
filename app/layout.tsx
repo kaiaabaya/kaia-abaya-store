@@ -65,11 +65,46 @@ export const metadata: Metadata = {
     url: "https://kaiaabaya.com",
     images: [
       {
-        url: "/kaia-brand-logo_2.webp",
+        url: "/kaia-brand-logo.webp",
         alt: "KAiA. Abaya Collection",
       },
     ],
   },
+};
+
+const SITE_URL = "https://kaiaabaya.com";
+
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "KAiA.",
+      alternateName: ["KAiA", "KAiA Abaya", "KAiA. Atelier"],
+      url: SITE_URL,
+      description:
+        "Architectural modesty crafted in fluid silks and refined jacquards. Discover the KAiA Abaya Collection.",
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/kaia-brand-logo.webp`,
+      },
+      sameAs: [
+        "https://www.instagram.com/kaia_ae",
+        "https://www.tiktok.com/@kaiaabaya0",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "KAiA.",
+      url: SITE_URL,
+      description:
+        "Architectural modesty crafted in fluid silks and refined jacquards. Discover the KAiA Abaya Collection.",
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -79,6 +114,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${cormorant.variable} ${manrope.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full flex flex-col bg-kaia-ivory text-kaia-ink font-sans selection:bg-kaia-burgundy selection:text-kaia-ivory">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+        />
         <CartProvider>
           <Navbar />
           <div className="flex-1">{children}</div>

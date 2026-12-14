@@ -13,12 +13,12 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "en",
     icons: [
       {
-        src: "/kaia-brand-logo_2.webp",
+        src: "/kaia-brand-logo.webp",
         sizes: "192x192",
         type: "image/webp",
       },
       {
-        src: "/kaia-brand-logo_2.webp",
+        src: "/kaia-brand-logo.webp",
         sizes: "512x512",
         type: "image/webp",
       },

@@ -7,11 +7,39 @@ type DynamicPageProps = {
   params: Promise<{ handle: string }>;
 };
 
+// Shopify page bodies are sometimes pasted as full HTML documents
+// (<html><head><title>…</title><style>…</style></head><body>…</body></html>).
+// Rendering that inside <article> produces a second <title> and <body> in the
+// page, so keep only the inner content.
 function sanitizeShopifyHtml(html: string): string {
-  return html
+  const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+  const inner = bodyMatch ? bodyMatch[1] : html;
+
+  return inner
+    .replace(/<!DOCTYPE[^>]*>/gi, "")
+    .replace(/<head[\s\S]*?<\/head>/gi, "")
+    .replace(/<\/?(html|head|body)[^>]*>/gi, "")
+    .replace(/<title[\s\S]*?<\/title>/gi, "")
+    .replace(/<(meta|link|base)\b[^>]*>/gi, "")
     .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, "")
     .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
     .replace(/\sstyle="[^"]*"/gi, "");
+}
+
+function htmlToText(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function buildDescription(text: string, max = 155): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 80 ? lastSpace : max).trim()}…`;
 }
 
 export async function generateMetadata({
@@ -28,7 +56,7 @@ export async function generateMetadata({
     page.seo?.title?.trim() || `${page.title} | KAiA. Luxury Abayas`;
   const description =
     page.seo?.description?.trim() ||
-    page.bodySummary?.trim().slice(0, 155) ||
+    buildDescription(htmlToText(sanitizeShopifyHtml(page.body))) ||
     `${page.title} — KAiA. Luxury Abayas`;
 
   return {
@@ -62,7 +90,8 @@ export default async function ShopifyDynamicPage({ params }: DynamicPageProps) {
       {
         "@type": "WebPage",
         name: page.title,
-        description: page.bodySummary || page.title,
+        description:
+          buildDescription(htmlToText(cleanBody)) || page.title,
         url: `https://kaiaabaya.com/pages/${page.handle}`,
       },
       {
@@ -131,10 +160,10 @@ export default async function ShopifyDynamicPage({ params }: DynamicPageProps) {
           <p className="text-xs text-kaia-taupe">
             Have a question? Contact our team at{" "}
             <a
-              href="mailto:Kaia_ae@outlook.com"
+              href="mailto:info@kaiaabaya.com"
               className="font-medium text-kaia-burgundy underline underline-offset-4"
             >
-              Kaia_ae@outlook.com
+              info@kaiaabaya.com
             </a>
           </p>
         </div>

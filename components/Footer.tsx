@@ -27,7 +27,7 @@ const POLICY_LINKS = [
   { label: "Terms of Service", href: "/pages/terms-of-service" },
 ];
 
-const CONTACT_EMAIL = "Kaia_ae@outlook.com";
+const CONTACT_EMAIL = "info@kaiaabaya.com";
 const INSTAGRAM_URL =
   "https://www.instagram.com/kaia_ae?bqrl=MWpxZXBnOG5nbjhxbg%3D%3D";
 

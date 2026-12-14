@@ -213,10 +213,10 @@ export default function SizeGuidePage() {
               <p className="text-xs text-kaia-taupe">
                 Still unsure about your size? Write to{" "}
                 <a
-                  href="mailto:Kaia_ae@outlook.com"
+                  href="mailto:info@kaiaabaya.com"
                   className="font-medium text-kaia-burgundy underline underline-offset-4"
                 >
-                  Kaia_ae@outlook.com
+                  info@kaiaabaya.com
                 </a>{" "}
                 and our stylists will guide you.
               </p>

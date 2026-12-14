@@ -195,10 +195,10 @@ export default function AboutUsPage() {
             Our atelier team is always happy to assist with measurements and
             styling guidance. Reach us directly at{" "}
             <a
-              href="mailto:Kaia_ae@outlook.com"
+              href="mailto:info@kaiaabaya.com"
               className="font-medium text-kaia-burgundy underline underline-offset-4 transition-opacity hover:opacity-80"
             >
-              Kaia_ae@outlook.com
+              info@kaiaabaya.com
             </a>
             .
           </p>
@@ -211,7 +211,7 @@ export default function AboutUsPage() {
               Shop New Arrivals
             </Link>
             <a
-              href="mailto:Kaia_ae@outlook.com"
+              href="mailto:info@kaiaabaya.com"
               title="Email KAiA. Atelier"
               className="border border-kaia-burgundy/30 px-7 py-3 text-[10px] font-medium tracking-[0.22em] text-kaia-ink uppercase transition-colors hover:border-kaia-burgundy hover:text-kaia-burgundy"
             >

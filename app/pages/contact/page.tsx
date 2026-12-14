@@ -98,10 +98,10 @@ export default function ContactPage() {
                 Direct Email
               </p>
               <a
-                href="mailto:Kaia_ae@outlook.com"
+                href="mailto:info@kaiaabaya.com"
                 className="mt-2.5 block font-serif text-lg text-kaia-ink underline decoration-kaia-burgundy/40 underline-offset-4 transition-colors hover:text-kaia-burgundy"
               >
-                Kaia_ae@outlook.com
+                info@kaiaabaya.com
               </a>
               <p className="mt-2 text-xs leading-relaxed text-kaia-taupe">
                 We respond to all client inquiries within 24 hours.
@@ -132,7 +132,7 @@ export default function ContactPage() {
             <h2 className="mb-6 font-serif text-xl font-light tracking-[0.1em] text-kaia-ink uppercase">
               Send an Inquiry
             </h2>
-            <ContactForm recipientEmail="Kaia_ae@outlook.com" />
+            <ContactForm recipientEmail="info@kaiaabaya.com" />
           </div>
         </div>
       </div>

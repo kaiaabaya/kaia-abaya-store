@@ -103,6 +103,7 @@ function SpecScale({
   return (
     <div
       className="flex items-center gap-1.5"
+      role="img"
       aria-label={`${label}: ${value} out of 5`}
     >
       {[1, 2, 3, 4, 5].map((step) => (

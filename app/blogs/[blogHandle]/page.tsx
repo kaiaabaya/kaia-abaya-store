@@ -68,7 +68,7 @@ export default async function BlogCategoryPage({ params }: BlogPageProps) {
             </Link>
             <span>/</span>
             <Link
-              href="/blogs"
+              href="/blogs/news"
               title="The KAiA Journal"
               className="hover:text-kaia-burgundy"
             >

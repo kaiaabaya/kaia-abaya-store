@@ -1,0 +1,27 @@
+{
+  "name": "KAiA.",
+  "alternateName": ["KAiA", "KAiA Abaya", "KAiA. Atelier"],
+  "description": "Architectural modesty crafted in fluid silks and refined jacquards. Discover the KAiA Abaya Collection.",
+  "url": "https://kaiaabaya.com",
+  "category": "Luxury modest fashion — couture abayas",
+  "location": "Dubai, United Arab Emirates",
+  "markets": ["United Arab Emirates", "Saudi Arabia", "Qatar", "Kuwait", "Bahrain", "Oman", "Worldwide"],
+  "highlights": [
+    "Every Signature Abaya includes a complimentary color-matched sheila",
+    "Complimentary custom length tailoring through the Dubai atelier",
+    "Fabrics include silks, satins, linens, crepes, jacquards and brocades",
+    "Standard Gulf sizing from 52 to 60",
+    "UAE delivery in 1–2 business days; GCC in 3–5; worldwide in 5–8"
+  ],
+  "keyPages": {
+    "shop": "https://kaiaabaya.com/collections/all",
+    "newArrivals": "https://kaiaabaya.com/collections/new-arrivals",
+    "sizeGuide": "https://kaiaabaya.com/pages/size-guide",
+    "faq": "https://kaiaabaya.com/pages/faq",
+    "shipping": "https://kaiaabaya.com/pages/shipping-delivery-policy",
+    "returns": "https://kaiaabaya.com/pages/refund-exchange-policy",
+    "contact": "https://kaiaabaya.com/pages/contact"
+  },
+  "sameAs": ["https://www.instagram.com/kaia_ae", "https://www.tiktok.com/@kaiaabaya0"],
+  "lastModified": "2026-12-14"
+}
